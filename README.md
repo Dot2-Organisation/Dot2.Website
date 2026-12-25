@@ -33,7 +33,7 @@ The custom domain `dot2.co.uk` can be configured in GitHub Pages and DNS later. 
 - `privacy.html`: privacy notice.
 - `styles.css`: shared layout and responsive styles.
 - `carousel.js`: mousepad carousel designs, image descriptions and Amazon links.
-- `assets/`: company logo and product images, served locally by the website.
+- `assets/`: company logo and product images, served locally by the website. The pages use the `.webp` copies, in two widths each; the `.png` files are the originals they were made from (WebP quality 82). To add a design, make both widths the same way.
 
 All local links are relative so the site works under the GitHub Pages repository path or a custom domain. The site has no analytics, tracking scripts, form backend or browser storage.
 
