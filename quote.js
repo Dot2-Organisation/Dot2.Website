@@ -16,6 +16,8 @@
   const recipient = 'support@dot2.co.uk';
   const minimumQuantity = Number(quantityField.min);
   const maximumQuantity = Number(quantityField.max);
+  // Windows and some email apps ignore or cut a mailto link much past 2,000 characters, without an error.
+  const longestLink = 2000;
   const singleLine = value => String(value || '').replace(/[\r\n\u2028\u2029]+/g, ' ').trim();
 
   function clearDraft() {
@@ -73,9 +75,9 @@
     const draft = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     summary.value = body;
-    emailLink.href = draft.length <= 8000 ? draft : `mailto:${recipient}?subject=${encodeURIComponent(subject)}`;
+    emailLink.href = draft.length <= longestLink ? draft : `mailto:${recipient}?subject=${encodeURIComponent(subject)}`;
     result.hidden = false;
-    status.textContent = draft.length <= 8000
+    status.textContent = draft.length <= longestLink
       ? 'Your quote email is ready. Open the draft and send it to complete your request.'
       : 'Your enquiry is ready. This is a long message: copy the details, open an email draft, then paste and send them.';
     resultTitle.focus();
@@ -111,6 +113,12 @@
       (hasQuantity ? quantityField : hasDesign ? designField : form.elements.namedItem('contactName')).focus({ preventScroll: true });
     });
   });
+
+  const dateField = form.elements.namedItem('date');
+  if (dateField) {
+    const now = new Date();
+    dateField.min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, '0')).join('-');
+  }
 
   submitButton.disabled = false;
 })();
