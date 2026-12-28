@@ -15,21 +15,21 @@
   const designs = [
     {
       name: 'Mountain',
-      image: 'assets/mountain-mousepad.png',
+      image: 'assets/mountain-mousepad',
       alt: 'Angled view of the Dot2. Mountain mousepad, showing its black surface, white mountain line design and stitched edges.',
       description: 'A mountain landscape in black and white. Space for your keyboard and mouse. An understated finishing touch for the place you make things happen.',
       url: 'https://www.amazon.co.uk/dp/B0HB7JHK9S'
     },
     {
       name: 'Pink Cat',
-      image: 'assets/pink-cat-mousepad.png',
+      image: 'assets/pink-cat-mousepad',
       alt: 'Angled view of the Dot2. Pink Cat mousepad, with a wide-eyed cat peeking over a pink background and stitched edges.',
       description: 'A playful pink backdrop. A curious little cat. Space for your keyboard and mouse, with a little extra personality for the place you make things happen.',
       url: 'https://www.amazon.co.uk/dp/B0HB7FL3H1'
     },
     {
       name: 'Greek God',
-      image: 'assets/greek-god-mousepad.png',
+      image: 'assets/greek-god-mousepad',
       alt: 'Angled view of the Dot2. Greek God mousepad, with a white-haired figure, blue sword and lightning against a red and black background.',
       description: 'A bold Greek God design in red, black and blue. Space for your keyboard and mouse. A striking finishing touch for the place you make things happen.',
       url: 'https://www.amazon.co.uk/dp/B0HB6W23HJ'
@@ -40,7 +40,8 @@
   function show(index) {
     current = (index + designs.length) % designs.length;
     const design = designs[current];
-    image.src = design.image;
+    image.srcset = `${design.image}-640.webp 640w, ${design.image}-1254.webp 1254w`;
+    image.src = `${design.image}-1254.webp`;
     image.alt = design.alt;
     description.textContent = design.description;
     link.href = design.url;

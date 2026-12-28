@@ -18,7 +18,7 @@
 .b2b-hero-image figcaption span:first-child { font-size: 8px; letter-spacing: 1.2px; }
 .b2b-benefits-band { background: #eceee7; border-block: 1px solid var(--line); }
 .b2b-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px; padding-block: 42px; }
-.b2b-number { display: block; margin-bottom: 18px; color: var(--accent); font-size: 11px; }
+.b2b-number { display: block; margin-bottom: 18px; color: #b83226; font-size: 11px; }
 .b2b-benefits h2 { font-size: 23px; letter-spacing: -0.8px; margin-bottom: 14px; }
 .b2b-benefits p { max-width: 310px; margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
 .b2b-section { padding-block: 84px; }
@@ -75,7 +75,7 @@
 .b2b-process-band h2 { margin-bottom: 40px; }
 .b2b-process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px; margin: 0; padding: 0; list-style: none; counter-reset: steps; }
 .b2b-process li { padding-top: 23px; border-top: 1px solid #cfd2c8; counter-increment: steps; }
-.b2b-process li::before { content: "0" counter(steps); display: block; margin-bottom: 22px; color: var(--accent); font-size: 11px; }
+.b2b-process li::before { content: "0" counter(steps); display: block; margin-bottom: 22px; color: #b83226; font-size: 11px; }
 .b2b-process h3 { margin: 0 0 14px; font-size: 22px; line-height: 1.2; font-weight: 500; letter-spacing: -0.6px; }
 .b2b-process p { max-width: 310px; margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
 .b2b-quote { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 90px; align-items: start; }
@@ -90,10 +90,10 @@
 .quote-field label { display: block; margin-bottom: 9px; font-size: 11px; font-weight: 600; line-height: 1.6; }
 .quote-field label > span[aria-hidden] { color: var(--accent); }
 .quote-optional { color: var(--muted); font-size: 10px; font-weight: 400; }
-.quote-field input, .quote-field select, .quote-field textarea, .quote-summary { width: 100%; min-width: 0; padding: 13px 12px; border: 1px solid #c8cbc2; border-radius: 0; background: var(--white); color: var(--ink); font: inherit; font-size: 13px; line-height: 1.5; }
+.quote-field input, .quote-field select, .quote-field textarea, .quote-summary { width: 100%; min-width: 0; padding: 13px 12px; border: 1px solid var(--control); border-radius: 0; background: var(--white); color: var(--ink); font: inherit; font-size: 13px; line-height: 1.5; }
 .quote-field input, .quote-field select { min-height: 47px; }
 .quote-field textarea, .quote-summary { display: block; resize: vertical; }
-.quote-field textarea::placeholder { color: #767970; opacity: 1; }
+.quote-field textarea::placeholder { color: #6b6e66; opacity: 1; }
 .quote-privacy { margin-block: 22px; color: var(--muted); font-size: 10px; line-height: 1.9; }
 .quote-privacy a:hover { color: var(--accent); }
 .quote-result { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
@@ -173,7 +173,10 @@
   .b2b-concept figcaption p { font-size: 11px; margin-bottom: 18px; }
   .b2b-concept .text-link { font-size: 11px; }
   .b2b-options { padding-block: 50px; }
-  .b2b-price-table th, .b2b-price-table td { padding-inline: 16px; }
+  .b2b-price-table { min-width: 0; }
+  .b2b-price-table th, .b2b-price-table td { padding-inline: 5px; }
+  .b2b-price-table tbody th, .b2b-price-table tbody td, .b2b-price-table tbody td:nth-child(3) { font-size: 13px; letter-spacing: 0; }
+  .b2b-price-table .text-link { gap: 4px; }
   .b2b-process-band .b2b-section { padding-block: 50px; }
   .b2b-process { grid-template-columns: 1fr; gap: 26px; }
   .b2b-process li::before { margin-bottom: 15px; }
